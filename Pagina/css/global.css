@@ -1,0 +1,1057 @@
+/* css/global.css - VARIABLES, RESET Y COMPONENTES GLOBALES */
+
+/* ===== VARIABLES ===== */
+:root {
+    --color-gold: #FFD700;
+    --color-gold-dark: #D4AF37;
+    --color-gold-light: #FFE55C;
+    --color-fire: #FF4500;
+    --color-fire-dark: #CC3700;
+    --color-flame: #FF8C00;
+    --color-charcoal: #1A1A1A;
+    --color-ash: #2A2A2A;
+    --color-smoke: #F8F8F8;
+    --color-text: #333333;
+    --color-white: #FFFFFF;
+    
+    --border-radius: 8px;
+    --shadow: 0 4px 15px rgba(0,0,0,0.2);
+    --transition: all 0.3s ease;
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: linear-gradient(135deg, var(--color-smoke) 0%, #FFFFFF 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shine {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+}
+
+/* ===== HEADER ===== */
+.promo-banner {
+    background: linear-gradient(135deg, var(--color-fire), var(--color-flame));
+    color: var(--color-white);
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    position: relative;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.promo-banner button {
+    background: none;
+    border: none;
+    color: var(--color-white);
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--color-charcoal), var(--color-ash));
+    color: var(--color-white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-bottom: 3px solid var(--color-gold);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-gold);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    -webkit-background-clip: text;
+    background-clip:text ;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.estado-restaurante {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: var(--color-white);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 8px 16px;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+}
+
+.nav-menu a:hover {
+    background: linear-gradient(135deg, var(--color-fire), var(--color-flame));
+    transform: translateY(-2px);
+}
+
+.login-btn {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame)) !important;
+    color: var(--color-charcoal) !important;
+    padding: 10px 25px !important;
+    font-weight: bold !important;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, var(--color-fire), var(--color-gold-dark)) !important;
+    color: var(--color-white) !important;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ===== BOTONES ===== */
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    font-size: 1.1rem;
+}
+
+.cta-button:hover {
+    background: linear-gradient(135deg, var(--color-flame), var(--color-fire));
+    color: var(--color-white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 69, 0, 0.4);
+}
+
+.cta-button.secondary {
+    background: transparent;
+    border: 2px solid var(--color-gold);
+    color: var(--color-gold);
+}
+
+.cta-button.secondary:hover {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+}
+
+.btn-agregar {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    border: none;
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+    width: 100%;
+    font-size: 1rem;
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+.btn-agregar:hover {
+    background: linear-gradient(135deg, var(--color-flame), var(--color-fire));
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
+}
+
+/* ===== FORMULARIOS ===== */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: var(--color-charcoal);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--color-smoke);
+}
+
+.form-control:focus {
+    border-color: var(--color-gold);
+    outline: none;
+    background: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    border: none;
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-flame), var(--color-fire));
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--color-gold);
+    color: var(--color-gold);
+    padding: 10px 23px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+}
+
+.btn-danger {
+    background: var(--color-fire);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn-danger:hover {
+    background: var(--color-fire-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== CARRITO ===== */
+.carrito-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    font-size: 1.2rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: var(--transition);
+    font-weight: bold;
+}
+
+.carrito-btn:hover {
+    background: linear-gradient(135deg, var(--color-flame), var(--color-fire));
+    color: var(--color-white);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 69, 0, 0.4);
+}
+
+#carrito-count {
+    font-size: 0.8rem;
+    background: var(--color-fire);
+    color: var(--color-white);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-weight: bold;
+}
+
+.carrito {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: var(--color-white);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    z-index: 1001;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.carrito.abierto {
+    right: 0;
+}
+
+.carrito-header {
+    background: linear-gradient(135deg, var(--color-charcoal), var(--color-ash));
+    color: var(--color-white);
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-gold);
+}
+
+.carrito-header h3 {
+    margin: 0;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.carrito-header button {
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.carrito-items {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.carrito-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    background: var(--color-smoke);
+    margin-bottom: 8px;
+    border-radius: var(--border-radius);
+}
+
+.item-imagen {
+    font-size: 1.5rem;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-nombre {
+    font-weight: bold;
+    color: var(--color-charcoal);
+    display: block;
+}
+
+.item-precio {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.item-controls button {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.item-cantidad {
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.item-subtotal {
+    font-weight: bold;
+    color: var(--color-fire);
+    min-width: 60px;
+    text-align: right;
+}
+
+.btn-eliminar {
+    background: var(--color-fire) !important;
+    color: white !important;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #666;
+    padding: 3rem 1rem;
+    font-style: italic;
+}
+
+.carrito-total {
+    background: var(--color-charcoal);
+    color: var(--color-white);
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-top: 2px solid var(--color-gold);
+}
+
+.btn-pedir {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-pedir:hover {
+    background: linear-gradient(135deg, var(--color-flame), var(--color-fire));
+    color: var(--color-white);
+}
+
+/* ===== TARJETAS ===== */
+.producto-card {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.producto-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-fire));
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: var(--color-gold);
+}
+
+.producto-imagen {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.producto-desc {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.feature-card {
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--border-radius);
+    background: var(--color-smoke);
+    transition: var(--transition);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transition: var(--transition);
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+    border-color: var(--color-gold);
+}
+
+.feature-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.25rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.feature-card h3 {
+    color: var(--color-charcoal);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.reseña-card {
+    background: var(--color-smoke);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    transition: var(--transition);
+}
+
+.reseña-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--color-gold);
+}
+
+.estrellas {
+    color: var(--color-gold);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.reseña-card p {
+    font-style: italic;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.reseña-card span {
+    color: var(--color-fire);
+    font-weight: bold;
+}
+
+.contact-item {
+    text-align: center;
+    padding: 2rem;
+    background: var(--color-smoke);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    transition: var(--transition);
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--color-gold);
+}
+
+.contact-item h3 {
+    color: var(--color-fire);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.contact-item p {
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.stat-card {
+    background: var(--color-white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-left: 4px solid var(--color-gold);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-fire);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--color-charcoal);
+    font-weight: bold;
+}
+
+.reserva-card {
+    background: var(--color-white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--color-gold);
+    margin-bottom: 1rem;
+}
+
+.reserva-mini-card {
+    background: var(--color-smoke);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--color-fire);
+}
+
+.reserva-admin-card {
+    background: var(--color-smoke);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--color-fire);
+    margin-bottom: 1rem;
+}
+
+.pedido-mini-card {
+    background: var(--color-smoke);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--color-gold);
+}
+
+/* ===== GRIDS ===== */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.reseñas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== ESTADOS ===== */
+.estado {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.estado.confirmada { 
+    background: #d4edda; 
+    color: #155724; 
+}
+
+.estado.pendiente { 
+    background: #fff3cd; 
+    color: #856404; 
+}
+
+.estado.cancelada { 
+    background: #f8d7da; 
+    color: #721c24; 
+}
+
+.estado.entregado { 
+    background: var(--color-gold-light); 
+    color: var(--color-charcoal); 
+}
+
+/* ===== UTILIDADES ===== */
+.sin-datos {
+    text-align: center;
+    color: #666;
+    padding: 3rem;
+    font-style: italic;
+}
+
+.no-reservas {
+    text-align: center;
+    padding: 3rem;
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.no-reservas h3 {
+    color: var(--color-charcoal);
+    margin-bottom: 1rem;
+}
+
+.no-reservas p {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.mensaje-error {
+    background: linear-gradient(135deg, var(--color-fire), #c0392b);
+    color: white;
+    padding: 12px 15px;
+    border-radius: var(--border-radius);
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    animation: slideDown 0.3s ease;
+}
+
+.mensaje-exito {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+    padding: 12px 15px;
+    border-radius: var(--border-radius);
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    animation: slideDown 0.3s ease;
+}
+
+.mensaje-reserva {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-weight: bold;
+    animation: slideDown 0.3s ease;
+}
+
+.mensaje-reserva.error {
+    background: linear-gradient(135deg, var(--color-fire), #c0392b);
+    color: white;
+}
+
+.mensaje-reserva.exito {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    color: var(--color-charcoal);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: linear-gradient(135deg, var(--color-charcoal), var(--color-ash));
+    color: var(--color-white);
+    padding: 3rem 1.25rem 1.25rem;
+    border-top: 3px solid var(--color-gold);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-info h3 {
+    color: var(--color-gold);
+    margin-bottom: 0.625rem;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-flame));
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-info p {
+    opacity: 0.8;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--color-white);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
+}
+
+.footer-links a:hover {
+    color: var(--color-gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.25rem;
+    border-top: 1px solid #444;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* ===== BOTONES ESPECIALES ===== */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: var(--color-white);
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.btn-confirmar { 
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    padding: 0.5rem 1rem; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin: 0 0.3rem; 
+    font-size: 0.8rem;
+}
+
+.btn-cancelar { 
+    background: #dc3545; 
+    color: white; 
+    border: none; 
+    padding: 0.5rem 1rem; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin: 0 0.3rem; 
+    font-size: 0.8rem;
+}
+
+.btn-eliminar { 
+    background: #6c757d; 
+    color: white; 
+    border: none; 
+    padding: 0.5rem 1rem; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin: 0 0.3rem; 
+    font-size: 0.8rem;
+}
+
+.btn-entregado { 
+    background: var(--color-gold); 
+    color: var(--color-charcoal); 
+    border: none; 
+    padding: 0.5rem 1rem; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    font-size: 0.8rem;
+}
+
+.btn-logout {
+    background: var(--color-fire);
+    color: white;
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn-logout:hover {
+    background: var(--color-fire-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .logo-text {
+        font-size: 1.4rem;
+    }
+    
+    .carrito {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .productos-grid,
+    .features-grid,
+    .reseñas-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+}
